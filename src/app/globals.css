@@ -1,0 +1,45 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth} body{background:#f7efe2;color:#0d0a08;font-family:'Hind Siliguri',sans-serif}
+::selection{background:#c9a227;color:#0d0a08}
+.arch{border-radius:999px 999px 24px 24px}
+.gold-line{background:linear-gradient(90deg,transparent,#c9a227,transparent);height:1px}
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+.btn-shine:hover::after{transform:translateX(120%)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track{animation:marquee 28s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14)}}
+.kenburns{animation:kenburns 9s ease-in-out infinite alternate}
+@keyframes heroFade{0%,30%{opacity:1}38%,92%{opacity:0}100%{opacity:1}}
+.hero-slide{opacity:0;animation:heroFade 15s ease-in-out infinite}
+.hero-slide:first-child{opacity:1}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-16px) rotate(14deg)}}
+.sparkle{position:absolute;color:#e8c766;animation:floaty 5s ease-in-out infinite;pointer-events:none;text-shadow:0 0 14px rgba(232,199,102,.8)}
+@keyframes wordUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.word-mask{display:inline-block;overflow:hidden;vertical-align:bottom}
+.word-mask>span{display:inline-block;animation:wordUp .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes shimmerBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.intro-bar{transform-origin:left;animation:shimmerBar 1.4s ease-out both}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.45)}50%{box-shadow:0 0 0 12px rgba(201,162,39,0)}}
+.pulse-glow{animation:pulseGlow 2.4s ease-in-out infinite}
+.reveal{transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .85s ease}
+.reveal.armed{transform:translateY(28px) scale(.985);opacity:.45}
+.reveal.in{transform:none;opacity:1}
+.card-tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.card-tilt:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 28px 50px -18px rgba(13,10,8,.45)}
+.card-tilt img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card-tilt:hover img{transform:scale(1.08)}
+@keyframes stripScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip-track{animation:stripScroll 36s linear infinite}
+.strip-track:hover{animation-play-state:paused}
+@keyframes priceIn{from{transform:translateX(-18px);opacity:.4}to{transform:none;opacity:1}}
+.parallax-img{transform:scale(1.15)}
+@supports (animation-timeline:view()){
+ .parallax-img{animation:parMove linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes parMove{from{transform:scale(1.18) translateY(-3%)}to{transform:scale(1.18) translateY(3%)}}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .hero-slide{animation:none}.hero-slide:first-child{opacity:1}.reveal.armed{transform:none;opacity:1}
+}
